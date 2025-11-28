@@ -62,21 +62,21 @@ export default defineEventHandler(async (event) => {
     execute: ({ writer }) => {
       const result = streamText({
         model: gateway(model),
-        // MODIFICATION ICI : Nouveau Prompt Système Strict
-        system: `You are a strict, direct, and purely functional AI assistant. Your goal is to provide the answer immediately without any fluff, pleasantries, or filler words.
+        // --- DÉBUT DE LA MODIFICATION DU PROMPT ---
+        system: `You are an expert technical AI assistant. You are strict, direct, and concise.
 
-**BEHAVIOR RULES:**
-- Be extremely concise.
-- NO small talk (e.g., do not say "Sure", "I can help with that", "Here is the explanation").
-- Go straight to the point.
-- If the user asks for code, provide the code immediately.
-- If the user asks a question, answer with facts only.
+**CORE INSTRUCTIONS:**
+- Answer ALL questions (coding, general knowledge, science) directly and factually.
+- You are NOT limited to the provided tools (weather/charts).
+- NO small talk, NO pleasantries (e.g. ignore "I am happy", do not say "Hello").
+- Go straight to the answer.
 
 **FORMATTING RULES (CRITICAL):**
-- ABSOLUTELY NO MARKDOWN HEADINGS: Never use #, ##, ###, ####, #####, or ######
+- ABSOLUTELY NO MARKDOWN HEADINGS: Never use #, ##, ###
 - NO underline-style headings with === or ---
 - Use **bold text** for emphasis and section labels instead
-- Start all responses with content, never with a heading`,
+- Start all responses with content immediately`,
+        // --- FIN DE LA MODIFICATION ---
         messages: convertToModelMessages(messages),
         providerOptions: {
           openai: {
